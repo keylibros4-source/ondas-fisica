@@ -1,0 +1,801 @@
+# Presentación Web Interactiva — Ondas en la Física
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ondas en la Física | CECyT 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--verde:#006B3C;
+--verde2:#00C46A;
+--vino:#6A0032;
+--dark:#0B0F0C;
+--dark2:#101712;
+--text:#ffffff;
+--glass:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.1);
+--shadow:0 10px 40px rgba(0,0,0,.45);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,var(--dark),#08110d,var(--dark2));
+color:var(--text);
+overflow-x:hidden;
+transition:.4s;
+}
+
+body.light{
+background:#f2f6f3;
+color:#111;
+}
+
+body.light .glass,
+body.light section,
+body.light .card{
+background:rgba(255,255,255,.85);
+color:#111;
+}
+
+#particles{
+position:fixed;
+inset:0;
+z-index:-3;
+background:radial-gradient(circle at center,#0d1c13,#060807);
+}
+
+.wave-bg{
+position:fixed;
+inset:0;
+z-index:-2;
+overflow:hidden;
+opacity:.25;
+}
+
+.wave-bg svg{
+width:200%;
+height:100%;
+animation:wave 18s linear infinite;
+}
+
+@keyframes wave{
+0%{transform:translateX(0)}
+100%{transform:translateX(-20%)}
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:260px;
+height:100vh;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(14px);
+padding:20px;
+border-right:1px solid var(--border);
+z-index:999;
+overflow:auto;
+}
+
+.sidebar h2{
+margin-bottom:20px;
+font-size:1.3rem;
+color:var(--verde2);
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:8px 0;
+text-decoration:none;
+color:#ddd;
+border-radius:14px;
+transition:.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+background:linear-gradient(90deg,var(--verde),var(--vino));
+transform:translateX(5px);
+}
+
+.progress-wrap{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:rgba(255,255,255,.08);
+z-index:1000;
+}
+
+.progress{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--verde2),var(--vino));
+}
+
+main{
+margin-left:280px;
+padding:30px;
+}
+
+section{
+min-height:100vh;
+padding:70px 40px;
+margin-bottom:40px;
+border-radius:30px;
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(14px);
+border:1px solid var(--border);
+box-shadow:var(--shadow);
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+position:relative;
+overflow:hidden;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.hero{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:5rem;
+line-height:1;
+background:linear-gradient(90deg,#fff,var(--verde2));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px rgba(0,255,140,.2)}
+to{text-shadow:0 0 30px rgba(0,255,140,.7)}
+}
+
+.subtitle{
+margin-top:20px;
+font-size:1.5rem;
+color:#d9d9d9;
+}
+
+.members{
+margin-top:30px;
+line-height:2;
+font-size:1rem;
+}
+
+.school{
+margin-top:25px;
+padding:14px 28px;
+border-radius:50px;
+background:linear-gradient(90deg,var(--verde),var(--vino));
+font-weight:700;
+}
+
+.logos{
+display:flex;
+gap:30px;
+margin-top:30px;
+font-size:5rem;
+color:var(--verde2);
+}
+
+h2{
+font-size:2.6rem;
+margin-bottom:20px;
+color:var(--verde2);
+}
+
+p{
+line-height:1.9;
+margin-bottom:15px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:var(--glass);
+padding:24px;
+border-radius:24px;
+border:1px solid var(--border);
+transition:.4s;
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:rotateX(6deg) rotateY(-6deg) translateY(-8px);
+box-shadow:0 20px 45px rgba(0,0,0,.5);
+}
+
+.card i{
+font-size:2rem;
+margin-bottom:15px;
+color:var(--verde2);
+}
+
+.formula{
+background:rgba(0,0,0,.35);
+padding:20px;
+border-left:5px solid var(--verde2);
+border-radius:16px;
+font-size:1.2rem;
+margin:20px 0;
+}
+
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin-top:20px;
+}
+
+.tab-btn{
+padding:12px 22px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,var(--verde),var(--vino));
+color:white;
+cursor:pointer;
+font-weight:700;
+transition:.3s;
+}
+
+.tab-btn:hover{
+transform:scale(1.06);
+box-shadow:0 0 20px rgba(0,255,140,.5);
+}
+
+.tab-content{
+display:none;
+margin-top:20px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+}
+
+.tab-content.active{
+display:block;
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.accordion{
+margin-top:15px;
+border-radius:16px;
+overflow:hidden;
+background:rgba(255,255,255,.05);
+}
+
+.acc-head{
+padding:18px;
+cursor:pointer;
+font-weight:700;
+background:rgba(255,255,255,.08);
+}
+
+.acc-body{
+max-height:0;
+overflow:hidden;
+transition:.5s;
+padding:0 18px;
+}
+
+.accordion.active .acc-body{
+max-height:300px;
+padding:18px;
+}
+
+.timeline{
+margin-top:30px;
+position:relative;
+padding-left:40px;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:15px;
+width:4px;
+height:100%;
+background:linear-gradient(var(--verde2),var(--vino));
+}
+
+.time-item{
+position:relative;
+padding:20px;
+margin-bottom:25px;
+border-radius:18px;
+background:rgba(255,255,255,.05);
+}
+
+.time-item::before{
+content:'';
+position:absolute;
+left:-33px;
+top:25px;
+width:18px;
+height:18px;
+border-radius:50%;
+background:var(--verde2);
+}
+
+.quiz{
+margin-top:25px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+}
+
+.quiz button,
+.action-btn{
+padding:12px 22px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,var(--verde),var(--vino));
+color:#fff;
+font-weight:700;
+cursor:pointer;
+margin-top:10px;
+transition:.3s;
+}
+
+.quiz button:hover,
+.action-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(0,255,140,.5);
+}
+
+.result{
+margin-top:15px;
+font-weight:bold;
+}
+
+.tooltip{
+color:var(--verde2);
+border-bottom:1px dashed var(--verde2);
+position:relative;
+cursor:pointer;
+}
+
+.tooltip:hover::after{
+content:attr(data-tip);
+position:absolute;
+left:0;
+bottom:130%;
+width:220px;
+background:#111;
+padding:10px;
+border-radius:10px;
+}
+
+.floating{
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+.wave-svg{
+width:100%;
+height:120px;
+margin-top:20px;
+}
+
+.wave-line{
+fill:none;
+stroke:var(--verde2);
+stroke-width:4;
+stroke-dasharray:20;
+animation:dash 8s linear infinite;
+}
+
+@keyframes dash{
+to{stroke-dashoffset:-1000}
+}
+
+.float-actions{
+position:fixed;
+right:20px;
+bottom:20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+z-index:999;
+}
+
+@media(max-width:900px){
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+main{
+margin-left:0;
+}
+.hero h1{
+font-size:3rem;
+}
+}
+</style>
+</head>
+<body>
+
+<canvas id='particles'></canvas>
+
+<div class='wave-bg'>
+<svg viewBox='0 0 1440 320'>
+<path fill='none' stroke='#00C46A' stroke-width='4' d='M0,160L80,176C160,192,320,224,480,218.7C640,213,800,171,960,154.7C1120,139,1280,149,1360,154.7L1440,160'></path>
+</svg>
+</div>
+
+<div class='progress-wrap'><div class='progress' id='progress'></div></div>
+
+<aside class='sidebar'>
+<h2><i class='fa-solid fa-wave-square'></i> Ondas</h2>
+<a href='#inicio'>Inicio</a>
+<a href='#onda'>¿Qué es una onda?</a>
+<a href='#mas'>Ondas y M.A.S.</a>
+<a href='#elementos'>Elementos</a>
+<a href='#tipos'>Tipos</a>
+<a href='#rapidez'>Rapidez</a>
+<a href='#fenomenos'>Fenómenos</a>
+<a href='#sonido'>Acústica</a>
+<a href='#apps'>Aplicaciones</a>
+<a href='#quiz'>Cuestionario</a>
+<a href='#problemas'>Problemas</a>
+<a href='#final'>Conclusión</a>
+</aside>
+
+<div class='float-actions'>
+<button class='action-btn' onclick='toggleTheme()'><i class='fa-solid fa-moon'></i></button>
+<button class='action-btn' onclick='window.print()'><i class='fa-solid fa-print'></i></button>
+<button class='action-btn' onclick='window.scrollTo({top:0,behavior:"smooth"})'><i class='fa-solid fa-arrow-up'></i></button>
+</div>
+
+<main>
+<section id='inicio' class='hero show'>
+<h1>Ondas en la Física</h1>
+<p class='subtitle'>Movimiento Ondulatorio y Acústica</p>
+
+<div class='members'>
+<p>Gudiño Angeles Andrei</p>
+<p>Lucas Martinez Sherri Joliet</p>
+<p>Ocampo Ortinez Karla Paola</p>
+<p>Padilla de Benito Ariadna</p>
+<p>Rojas Fraga Keylin Elena</p>
+</div>
+
+<div class='school'>Centro de Estudios Científicos y Tecnológicos No. 2</div>
+
+<div class='logos floating'>
+<img src='logoipn.png' alt='Logo IPN' style='width:180px;height:auto;filter:drop-shadow(0 0 20px rgba(255,255,255,.25));'>
+<img src='logocecyt.png' alt='Logo CECyT 2' style='width:180px;height:auto;filter:drop-shadow(0 0 20px rgba(0,255,140,.35));'>
+</div>
+
+<p style='margin-top:15px;color:#ccc;'>
+Coloca las imágenes de los logos en la misma carpeta del archivo HTML con los nombres:
+<strong>logoipn.png</strong> y <strong>logocecyt.png</strong>
+</p>
+
+<svg class='wave-svg' viewBox='0 0 1200 120'>
+<path class='wave-line' d='M0 60 Q 75 0 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60'/>
+</svg>
+</section>
+
+<section id='onda'>
+<h2>¿Qué es una onda?</h2>
+<p>Una onda es una perturbación que transporta energía sin mover materia de manera permanente.</p>
+<div class='cards'>
+<div class='card'><i class='fa-solid fa-water'></i><h3>Agua</h3><p>Las olas del mar son ondas mecánicas.</p></div>
+<div class='card'><i class='fa-solid fa-radio'></i><h3>Radio</h3><p>Las señales de radio son ondas electromagnéticas.</p></div>
+<div class='card'><i class='fa-solid fa-bolt'></i><h3>Energía</h3><p>Las ondas permiten transportar energía a grandes distancias.</p></div>
+</div>
+</section>
+
+<section id='mas'>
+<h2>Movimiento Ondulatorio y M.A.S.</h2>
+<p>Las partículas del medio vibran siguiendo un <span class='tooltip' data-tip='Movimiento repetitivo alrededor de un punto de equilibrio'>Movimiento Armónico Simple</span>.</p>
+<div class='formula'>y = A sen(ωt)</div>
+<p>Cada partícula oscila mientras la onda avanza.</p>
+</section>
+
+<section id='elementos'>
+<h2>Elementos de una Onda</h2>
+<div class='cards'>
+<div class='card'><h3>Amplitud</h3><p>Máxima separación.</p></div>
+<div class='card'><h3>Cresta</h3><p>Punto más alto.</p></div>
+<div class='card'><h3>Valle</h3><p>Punto más bajo.</p></div>
+<div class='card'><h3>Frecuencia</h3><p>Oscilaciones por segundo.</p></div>
+<div class='card'><h3>Longitud de onda</h3><p>Distancia entre crestas.</p></div>
+<div class='card'><h3>Periodo</h3><p>Tiempo de un ciclo.</p></div>
+</div>
+<div class='formula'>f = 1/T</div>
+</section>
+
+<section id='tipos'>
+<h2>Tipos de Ondas</h2>
+<div class='tabs'>
+<button class='tab-btn' onclick="openTab('mec')">Mecánicas</button>
+<button class='tab-btn' onclick="openTab('elec')">Electromagnéticas</button>
+</div>
+<div id='mec' class='tab-content active'>
+<h3>Ondas Mecánicas</h3>
+<p>Necesitan un medio material.</p>
+<ul><li>Sonido</li><li>Agua</li><li>Terremotos</li></ul>
+</div>
+<div id='elec' class='tab-content'>
+<h3>Ondas Electromagnéticas</h3>
+<p>No necesitan medio material.</p>
+<ul><li>Luz</li><li>Microondas</li><li>WiFi</li></ul>
+</div>
+</section>
+
+<section id='rapidez'>
+<h2>Rapidez de Propagación</h2>
+<div class='formula'>v = f λ</div>
+<div class='accordion'>
+<div class='acc-head'>¿Qué significa?</div>
+<div class='acc-body'>
+<p>v = velocidad</p>
+<p>f = frecuencia</p>
+<p>λ = longitud de onda</p>
+</div>
+</div>
+
+<div class='quiz'>
+<h3>Ejemplo resuelto</h3>
+<p>Una onda tiene f = 5 Hz y λ = 2 m.</p>
+<button onclick="show('r1','v = 10 m/s')">Mostrar respuesta</button>
+<div id='r1' class='result'></div>
+</div>
+</section>
+
+<section id='fenomenos'>
+<h2>Fenómenos Ondulatorios</h2>
+<div class='accordion'>
+<div class='acc-head'>Reflexión</div>
+<div class='acc-body'><p>La onda rebota.</p></div>
+</div>
+<div class='accordion'>
+<div class='acc-head'>Refracción</div>
+<div class='acc-body'><p>Cambio de dirección al cambiar de medio.</p></div>
+</div>
+<div class='accordion'>
+<div class='acc-head'>Difracción</div>
+<div class='acc-body'><p>Las ondas rodean obstáculos.</p></div>
+</div>
+<div class='accordion'>
+<div class='acc-head'>Interferencia</div>
+<div class='acc-body'><p>Superposición de ondas.</p></div>
+</div>
+<div class='accordion'>
+<div class='acc-head'>Polarización</div>
+<div class='acc-body'><p>Solo ocurre en ondas transversales.</p></div>
+</div>
+
+<div class='timeline'>
+<div class='time-item'><h3>Hooke</h3><p>Investigaciones sobre vibraciones.</p></div>
+<div class='time-item'><h3>Young</h3><p>Interferencia de la luz.</p></div>
+<div class='time-item'><h3>Maxwell</h3><p>Ondas electromagnéticas.</p></div>
+</div>
+</section>
+
+<section id='sonido'>
+<h2>Acústica y Sonido</h2>
+<p>El sonido es una onda longitudinal producida por vibraciones.</p>
+<div class='formula'>v sonido ≈ 343 m/s</div>
+<div class='cards'>
+<div class='card'><i class='fa-solid fa-music'></i><h3>Música</h3><p>Los instrumentos producen ondas sonoras.</p></div>
+<div class='card'><i class='fa-solid fa-temperature-high'></i><h3>Temperatura</h3><p>El sonido viaja más rápido en aire caliente.</p></div>
+<div class='card'><i class='fa-solid fa-volume-high'></i><h3>Aplicaciones</h3><p>Ultrasonido y acústica.</p></div>
+</div>
+</section>
+
+<section id='apps'>
+<h2>Aplicaciones de las Ondas</h2>
+<div class='cards'>
+<div class='card'><h3>Medicina</h3><p>Rayos X y ultrasonido.</p></div>
+<div class='card'><h3>Telecomunicaciones</h3><p>WiFi, radio y celular.</p></div>
+<div class='card'><h3>Radar</h3><p>Detección y navegación.</p></div>
+<div class='card'><h3>Música</h3><p>Producción y grabación.</p></div>
+</div>
+</section>
+
+<section id='quiz'>
+<h2>Cuestionario Interactivo</h2>
+
+<p>
+Presiona el botón para responder el cuestionario.
+</p>
+
+<!-- BOTÓN CUESTIONARIO -->
+
+<a href='https://acortar.link/QEnK0X' target='_blank'>
+<button class='action-btn' style='font-size:1.2rem;padding:18px 30px;'>
+<i class='fa-solid fa-circle-question'></i>
+Responder Cuestionario
+</button>
+</a>
+
+<br><br>
+
+<!-- NUEVO BOTÓN PDF -->
+
+<a href='https://acortar.link/VHk7Se' target='_blank'>
+<button class='action-btn'
+style='
+font-size:1.2rem;
+padding:18px 30px;
+background:linear-gradient(90deg,var(--vino),#a0004c);
+box-shadow:0 0 20px rgba(255,0,120,.35);
+'>
+<i class='fa-solid fa-file-pdf'></i>
+Descargar PDF de Problemas
+</button>
+</a>
+
+</section>
+<section id='problemas'>
+<h2>Problemas Interactivos</h2>
+
+<div class='quiz'>
+<h3>1. Velocidad</h3>
+<p>f = 10 Hz y λ = 3 m</p>
+<button onclick="show('p1','30 m/s')">Mostrar respuesta</button>
+<div id='p1' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>2. Frecuencia</h3>
+<p>T = 2 s</p>
+<button onclick="show('p2','0.5 Hz')">Mostrar respuesta</button>
+<div id='p2' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>3. Reflexión</h3>
+<p>¿Qué ocurre cuando una onda rebota?</p>
+<button onclick="show('p3','Fenómeno de reflexión')">Mostrar respuesta</button>
+<div id='p3' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>4. Refracción</h3>
+<p>¿Qué fenómeno cambia la dirección de una onda?</p>
+<button onclick="show('p4','Refracción')">Mostrar respuesta</button>
+<div id='p4' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>5. Sonido</h3>
+<p>¿El sonido es mecánico o electromagnético?</p>
+<button onclick="show('p5','Mecánico')">Mostrar respuesta</button>
+<div id='p5' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>6. Longitud de onda</h3>
+<p>v = 20 m/s y f = 5 Hz</p>
+<button onclick="show('p6','λ = 4 m')">Mostrar respuesta</button>
+<div id='p6' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>7. Electromagnéticas</h3>
+<p>¿Qué onda no necesita medio material?</p>
+<button onclick="show('p7','Electromagnética')">Mostrar respuesta</button>
+<div id='p7' class='result'></div>
+</div>
+
+<div class='quiz'>
+<h3>8. Interferencia</h3>
+<p>¿Qué ocurre al superponer ondas?</p>
+<button onclick="show('p8','Interferencia')">Mostrar respuesta</button>
+<div id='p8' class='result'></div>
+</div>
+</section>
+
+<section id='final'>
+<h2>Conclusión</h2>
+<p>Las ondas son fundamentales en la física moderna y permiten comprender fenómenos presentes en medicina, telecomunicaciones, astronomía y música.</p>
+<div class='cards'>
+<div class='card'><h3>Fuentes</h3><p>Sears y Zemansky, Khan Academy y materiales IPN.</p></div>
+<div class='card'><h3>Proyecto</h3><p>Presentación interactiva profesional para exposición escolar.</p></div>
+</div>
+</section>
+
+</main>
+
+<script>
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-100){
+sec.classList.add('show');
+}
+});
+let win=document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+document.getElementById('progress').style.width=(win/height)*100+'%';
+});
+
+function openTab(id){
+document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+document.querySelectorAll('.accordion').forEach(acc=>{
+acc.addEventListener('click',()=>acc.classList.toggle('active'));
+});
+
+function show(id,text){
+document.getElementById(id).innerHTML='✅ '+text;
+}
+
+function toggleTheme(){
+document.body.classList.toggle('light');
+}
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,d:Math.random()*2});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='rgba(0,196,106,.5)';
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=p.d;
+if(p.y>canvas.height)p.y=0;
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
+```
